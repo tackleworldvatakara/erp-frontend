@@ -62,6 +62,7 @@ export interface Sale {
   _id: string;
   invoiceNumber: string;
   customerName: string;
+  customerPhone?: string;
   invoiceDate: string;
   items: SaleItem[];
   subtotal: number;

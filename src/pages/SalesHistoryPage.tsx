@@ -180,6 +180,9 @@ export default function SalesHistoryPage() {
                 <TableCell sx={{ color: 'white', fontWeight: 700, py: 1.5, px: 1.5, fontSize: 12.5, width: { md: '15%' } }}>
                   CUSTOMER
                 </TableCell>
+                <TableCell sx={{ color: 'white', fontWeight: 700, py: 1.5, px: 1.5, fontSize: 12.5, width: { md: '12%' } }}>
+                  CUSTOMER #
+                </TableCell>
                 <TableCell align="center" sx={{ color: 'white', fontWeight: 700, py: 1.5, px: 1, fontSize: 12.5, width: { md: '7%' } }}>
                   ITEMS
                 </TableCell>
@@ -200,13 +203,13 @@ export default function SalesHistoryPage() {
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
+                  <TableCell colSpan={8} align="center" sx={{ py: 6 }}>
                     <CircularProgress size={32} />
                   </TableCell>
                 </TableRow>
               ) : sales.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
+                  <TableCell colSpan={8} align="center" sx={{ py: 6 }}>
                     <Stack alignItems="center" spacing={1}>
                       <ReceiptIcon sx={{ fontSize: 48, color: 'text.disabled' }} />
                       <Typography color="text.secondary" variant="body2">
@@ -235,6 +238,11 @@ export default function SalesHistoryPage() {
                     <TableCell sx={{ px: 1.5 }}>
                       <Typography variant="body2" fontWeight={600} noWrap sx={{ fontSize: 12.5 }} title={s.customerName}>
                         {s.customerName}
+                      </Typography>
+                    </TableCell>
+                    <TableCell sx={{ px: 1.5 }}>
+                      <Typography variant="body2" color="text.secondary" noWrap sx={{ fontSize: 12.5 }}>
+                        {s.customerPhone || '—'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center" sx={{ px: 1 }}>
